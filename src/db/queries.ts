@@ -114,12 +114,140 @@ function fallbackCategories(): PublicCategory[] {
     name: c.name,
     slug: c.slug,
     description: c.description,
-    imageUrl: null,
+    imageUrl: c.image,
     sortOrder: c.sortOrder,
     seoTitle: c.seoTitle,
     seoDescription: c.seoDescription,
   }));
 }
+
+const PROTOTYPE_PROJECTS: PublicProject[] = [
+  {
+    id: "proto-balcao-inox",
+    title: "Balcão Gabinete em Aço Inox com Cuba e Gavetas",
+    slug: "balcao-gabinete-inox-cuba-gavetas",
+    equipmentType: "Bancada e Pia em Aço Inox",
+    description:
+      "Bancada fechada em aço inox sob medida com cuba integrada, frontão traseiro, gaveteiro e portas de correr.",
+    features: [
+      "Fabricação sob medida em aço inox",
+      "Cuba central integrada com frontão traseiro",
+      "Gavetas laterais e portas de correr",
+    ],
+    images: [
+      {
+        id: "img-balcao-1",
+        url: "/images/equipamentos/hero-inox.jpg",
+        alt: "Balcão gabinete em aço inox com cuba, gavetas e portas de correr",
+        sortOrder: 0,
+      },
+    ],
+    segments: [],
+    updatedAt: new Date("2026-12-08T00:00:00Z"),
+  },
+  {
+    id: "proto-vitrine-dupla",
+    title: "Conjunto de Vitrines Expositoras em Aço Inox",
+    slug: "conjunto-vitrines-expositoras-inox",
+    equipmentType: "Vitrine Refrigerada / Expositora",
+    description:
+      "Vitrines expositoras com acabamento em aço inox e vidros retos sob medida para padarias, confeitarias e lanchonetes.",
+    features: [
+      "Estrutura e base em aço inox",
+      "Prateleiras amplas de vidro para exposição",
+      "Dimensões adaptáveis ao layout do balcão",
+    ],
+    images: [
+      {
+        id: "img-vitrine-1",
+        url: "/images/equipamentos/sob-medida-vitrines-refrigeradas.jpg",
+        alt: "Conjunto de vitrines expositoras em aço inox sob medida",
+        sortOrder: 0,
+      },
+      {
+        id: "img-vitrine-2",
+        url: "/images/equipamentos/equip-vitrine-lateral.jpg",
+        alt: "Vista lateral das prateleiras da vitrine em aço inox",
+        sortOrder: 1,
+      },
+      {
+        id: "img-vitrine-3",
+        url: "/images/equipamentos/sob-medida-vitrines-secas.jpg",
+        alt: "Portas traseiras de atendimento das vitrines em aço inox",
+        sortOrder: 2,
+      },
+    ],
+    segments: [],
+    updatedAt: new Date("2026-12-08T00:00:00Z"),
+  },
+  {
+    id: "proto-pia-dupla",
+    title: "Pia Dupla Profissional em Aço Inox com Prateleira",
+    slug: "pia-dupla-profissional-inox",
+    equipmentType: "Pia Industrial em Aço Inox",
+    description:
+      "Pia de duas cubas em aço inox com escorredor lateral, frontão traseiro e prateleira inferior lisa.",
+    features: [
+      "Duas cubas profissionais integradas",
+      "Prateleira inferior para apoio operacional",
+      "Pés tubulares reforçados",
+    ],
+    images: [
+      {
+        id: "img-pia-1",
+        url: "/images/equipamentos/sob-medida-mesas-pias-inox.jpg",
+        alt: "Pia dupla em aço inox com prateleira inferior",
+        sortOrder: 0,
+      },
+    ],
+    segments: [],
+    updatedAt: new Date("2026-12-08T00:00:00Z"),
+  },
+  {
+    id: "proto-coifa-inox",
+    title: "Coifa Industrial em Aço Inox Sob Medida",
+    slug: "coifa-industrial-inox-sob-medida",
+    equipmentType: "Coifa Industrial",
+    description:
+      "Coifa industrial confeccionada em aço inox sob medida para linha de cocção profissional.",
+    features: [
+      "Dimensionamento sob encomenda para área de cocção",
+      "Acabamento em aço inox para uso contínuo",
+    ],
+    images: [
+      {
+        id: "img-coifa-1",
+        url: "/images/equipamentos/sob-medida-coifas.jpg",
+        alt: "Coifa industrial em aço inox fabricada sob medida",
+        sortOrder: 0,
+      },
+    ],
+    segments: [],
+    updatedAt: new Date("2026-12-08T00:00:00Z"),
+  },
+  {
+    id: "proto-layout-3d",
+    title: "Projeto de Layout Sob Medida para Loja Comercial",
+    slug: "projeto-layout-sob-medida-loja",
+    equipmentType: "Projeto Sob Medida Completo",
+    description:
+      "Planejamento de disposição de vitrines, balcões, estantes e áreas de apoio em aço inox conforme a planta do cliente.",
+    features: [
+      "Aproveitamento linear de balcões e atendimento",
+      "Integração de vitrines e mobiliário em inox",
+    ],
+    images: [
+      {
+        id: "img-layout-1",
+        url: "/images/equipamentos/sob-medida-projeto-3d.jpg",
+        alt: "Projeto 3D de layout comercial com vitrines e mobiliário em inox",
+        sortOrder: 0,
+      },
+    ],
+    segments: [],
+    updatedAt: new Date("2026-12-08T00:00:00Z"),
+  },
+];
 
 export const getPublicSiteSettings = unstable_cache(
   async (): Promise<PublicSiteSettings> => {
@@ -484,7 +612,7 @@ export async function getRelatedProducts(
 export const getPublishedProjects = unstable_cache(
   async (limit = 24): Promise<PublicProject[]> => {
     const db = getDb();
-    if (!db) return [];
+    if (!db) return PROTOTYPE_PROJECTS.slice(0, limit);
     try {
       const rows = await db
         .select()
@@ -493,7 +621,7 @@ export const getPublishedProjects = unstable_cache(
         .orderBy(desc(customProjects.updatedAt))
         .limit(limit);
 
-      if (rows.length === 0) return [];
+      if (rows.length === 0) return PROTOTYPE_PROJECTS.slice(0, limit);
 
       const projectIds = rows.map((r) => r.id);
       const [imgRows, segJoinRows] = await Promise.all([

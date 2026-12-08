@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   CheckCircle2,
@@ -38,7 +39,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { TrackedExternalLink } from "@/components/common/tracked-link";
-import { VisualPlaceholder } from "@/components/common/visual-placeholder";
 import { LazyGoogleMap } from "@/components/common/lazy-google-map";
 import { MotionReveal } from "@/components/common/motion-reveal";
 import { JsonLd } from "@/components/common/json-ld";
@@ -50,16 +50,6 @@ export const metadata = buildPageMetadata({
   description: COMPANY.seo.defaultDescription,
   path: "/",
 });
-
-const CATEGORY_ICON_MAP: Record<
-  string,
-  "refrigeracao" | "coccao" | "mercado" | "utilidades"
-> = {
-  refrigeracao: "refrigeracao",
-  "coccao-e-padaria": "coccao",
-  "mercado-e-exposicao": "mercado",
-  utilidades: "utilidades",
-};
 
 export default async function HomePage() {
   const [featuredProducts, publishedProjects] = await Promise.all([
@@ -139,12 +129,16 @@ export default async function HomePage() {
 
           <div className="lg:col-span-5">
             <div className="border border-[#334155] bg-[#1E293B] p-4 rounded-sm">
-              <VisualPlaceholder
-                label="Fabricação em Aço Inox & Equipamentos Comerciais"
-                sublabel="Fotografia oficial da loja e fábrica em atualização"
-                icon="inox"
-                className="aspect-[4/3] w-full border-[#334155] bg-[#0F172A] text-white [&_p]:text-white [&_p:last-child]:text-[#94A3B8] [&_div]:border-[#334155] [&_div]:bg-[#1E293B] [&_div]:text-emerald-400"
-              />
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-[#334155] bg-[#0F172A]">
+                <Image
+                  src="/images/equipamentos/hero-inox.jpg"
+                  alt="Balcão e pia em aço inox fabricado sob medida pela Comércio Nina Equipamentos"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </div>
               <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
                 <div className="border border-[#334155] bg-[#0F172A]/70 p-3 rounded-sm">
                   <p className="font-semibold text-white">Projetos Sob Medida</p>
@@ -190,15 +184,17 @@ export default async function HomePage() {
               <Link
                 key={category.slug}
                 href={`/catalogo/${category.slug}`}
-                className="group flex flex-col border border-[#E2E8F0] bg-white rounded-sm transition-colors hover:border-[#111827]"
+                className="group flex flex-col border border-[#E2E8F0] bg-white rounded-sm transition-colors hover:border-[#111827] overflow-hidden"
               >
-                <VisualPlaceholder
-                  label={category.name}
-                  sublabel="Imagem oficial em atualização"
-                  icon={CATEGORY_ICON_MAP[category.slug] ?? "inox"}
-                  compact
-                  className="aspect-[16/10] w-full border-0 border-b border-[#E2E8F0]"
-                />
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E2E8F0] bg-[#F8FAFC]">
+                  <Image
+                    src={category.image}
+                    alt={category.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="font-display text-lg font-bold text-[#111827] group-hover:text-[#15803D] transition-colors">
                     {category.name}
@@ -256,20 +252,28 @@ export default async function HomePage() {
                 <Link
                   key={solution.slug}
                   href={`/sob-medida/${solution.slug}`}
-                  className="group flex flex-col justify-between border border-[#CBD5E1] bg-white p-6 rounded-sm transition-colors hover:border-[#111827]"
+                  className="group flex flex-col justify-between border border-[#CBD5E1] bg-white rounded-sm overflow-hidden transition-colors hover:border-[#111827]"
                 >
                   <div>
-                    <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-sm bg-[#111827] text-white">
-                      <Ruler className="h-4 w-4" />
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E2E8F0] bg-[#F8FAFC]">
+                      <Image
+                        src={solution.image}
+                        alt={solution.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
                     </div>
-                    <h3 className="font-display text-xl font-bold text-[#111827] group-hover:text-[#15803D] transition-colors">
-                      {solution.shortTitle}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-                      {solution.summary}
-                    </p>
+                    <div className="p-5">
+                      <h3 className="font-display text-xl font-bold text-[#111827] group-hover:text-[#15803D] transition-colors">
+                        {solution.shortTitle}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                        {solution.summary}
+                      </p>
+                    </div>
                   </div>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#111827]">
+                  <span className="px-5 pb-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#111827]">
                     Detalhes e orçamento
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>

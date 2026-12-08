@@ -36,6 +36,7 @@ export interface StaticCategoryDefinition {
   name: string;
   shortName: string;
   description: string;
+  image: string;
   seoTitle: string;
   seoDescription: string;
   subcategories: string[];
@@ -50,6 +51,7 @@ export const INITIAL_CATEGORIES: StaticCategoryDefinition[] = [
     shortName: "Refrigeração",
     description:
       "Equipamentos para conservação e exposição refrigerada de bebidas, alimentos, confeitaria e produtos perecíveis.",
+    image: "/images/equipamentos/cat-refrigeracao.jpg",
     seoTitle: "Refrigeração Comercial em São Paulo | Nina Equipamentos",
     seoDescription:
       "Cervejeiras, expositores verticais, freezers horizontais e verticais e vitrines refrigeradas em Guaianases, São Paulo. Consulte valores e disponibilidade pelo WhatsApp.",
@@ -74,6 +76,7 @@ export const INITIAL_CATEGORIES: StaticCategoryDefinition[] = [
     shortName: "Cocção e Padaria",
     description:
       "Linha profissional para preparo, assamento, masseira e produção contínua em cozinhas comerciais e panificadoras.",
+    image: "/images/equipamentos/cat-coccao-padaria.jpg",
     seoTitle: "Equipamentos para Cocção e Padaria em SP | Nina Equipamentos",
     seoDescription:
       "Fogões industriais, chapas, fornos, amassadeiras, cilindros e modeladoras para padarias e cozinhas profissionais na Zona Leste e Grande São Paulo.",
@@ -99,6 +102,7 @@ export const INITIAL_CATEGORIES: StaticCategoryDefinition[] = [
     shortName: "Mercado e Exposição",
     description:
       "Estruturas comerciais para organização de corredores, atendimento no caixa e apresentação de mercadorias.",
+    image: "/images/equipamentos/cat-mercado-exposicao.jpg",
     seoTitle: "Equipamentos para Mercado e Exposição em SP | Nina Equipamentos",
     seoDescription:
       "Gôndolas, prateleiras, check-outs e expositores para mercados, mercearias e lojas comerciais em Guaianases, São Paulo e Grande SP.",
@@ -116,6 +120,7 @@ export const INITIAL_CATEGORIES: StaticCategoryDefinition[] = [
     shortName: "Utilidades",
     description:
       "Panelas profissionais, utensílios e acessórios comerciais selecionados para a rotina de cozinhas e pontos de venda.",
+    image: "/images/equipamentos/cat-utilidades.jpg",
     seoTitle: "Utilidades Profissionais para Cozinha Comercial | Nina Equipamentos",
     seoDescription:
       "Panelas profissionais, utensílios e acessórios comerciais em Guaianases, São Paulo. Atendimento personalizado para restaurantes, padarias e lanchonetes.",
@@ -145,6 +150,7 @@ export interface CustomSolutionDefinition {
   quoteType: string;
   summary: string;
   description: string;
+  image: string;
   seoTitle: string;
   seoDescription: string;
   highlights: string[];
@@ -162,6 +168,7 @@ export const CUSTOM_SOLUTIONS: CustomSolutionDefinition[] = [
       "Exposição refrigerada projetada nas medidas exatas do seu balcão para valorizar bolos, doces, frios e bebidas.",
     description:
       "Desenvolvemos vitrines refrigeradas sob encomenda adaptadas ao layout do seu estabelecimento, priorizando aproveitamento de espaço, visualização dos produtos e acabamento profissional.",
+    image: "/images/equipamentos/sob-medida-vitrines-refrigeradas.jpg",
     seoTitle: "Vitrines Refrigeradas Sob Medida em São Paulo | Nina Equipamentos",
     seoDescription:
       "Fabricação de vitrines refrigeradas sob medida para padarias, confeitarias, mercados e lanchonetes em São Paulo e Grande SP. Envie suas medidas e solicite orçamento.",
@@ -193,6 +200,7 @@ export const CUSTOM_SOLUTIONS: CustomSolutionDefinition[] = [
       "Soluções sob medida para exposição de pães, salgados e produtos secos com organização e acesso prático no balcão.",
     description:
       "Fabricamos vitrines secas e estufas sob encomenda para pontos de venda que precisam integrar exposição organizada ao espaço disponível no atendimento.",
+    image: "/images/equipamentos/sob-medida-vitrines-secas.jpg",
     seoTitle: "Vitrines Secas e Estufas Sob Medida em SP | Nina Equipamentos",
     seoDescription:
       "Vitrines secas e estufas comerciais fabricadas sob medida em Guaianases, São Paulo. Ideal para padarias, lanchonetes e cafés. Solicite orçamento no WhatsApp.",
@@ -224,6 +232,7 @@ export const CUSTOM_SOLUTIONS: CustomSolutionDefinition[] = [
       "Coifas em aço inox fabricadas sob medida para áreas de cocção, fogões, chapas, fritadeiras e fornos.",
     description:
       "Projetamos e fabricamos coifas industriais sob encomenda de acordo com a disposição da sua linha de cocção, contribuindo para a organização técnica da cozinha profissional.",
+    image: "/images/equipamentos/sob-medida-coifas.jpg",
     seoTitle: "Coifas Industriais Sob Medida em Aço Inox SP | Nina Equipamentos",
     seoDescription:
       "Fabricação de coifas industriais sob medida em São Paulo e Grande SP para restaurantes, hamburguerias, pizzarias e cozinhas comerciais. Solicite orçamento.",
@@ -255,6 +264,7 @@ export const CUSTOM_SOLUTIONS: CustomSolutionDefinition[] = [
       "Mobiliário em aço inox fabricado sob encomenda para manipulação, apoio, higienização e linha de produção.",
     description:
       "Fabricamos mesas de apoio, bancadas com prateleira inferior, frontão e pias em aço inox nas dimensões exatas da sua cozinha ou área de preparo.",
+    image: "/images/equipamentos/sob-medida-mesas-pias-inox.jpg",
     seoTitle: "Mesas, Bancadas e Pias em Aço Inox Sob Medida em SP | Nina Equipamentos",
     seoDescription:
       "Fabricação sob medida de mesas, bancadas e pias em aço inox em Guaianases, São Paulo. Soluções sob encomenda para cozinhas profissionais e padarias.",

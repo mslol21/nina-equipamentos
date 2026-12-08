@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, CheckCircle2, MessageCircle, Ruler } from "lucide-react";
 import { CUSTOM_SOLUTIONS } from "@/lib/company";
 import { buildCustomProjectWhatsAppUrl } from "@/lib/whatsapp";
@@ -12,7 +13,6 @@ import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { JsonLd } from "@/components/common/json-ld";
 import { Button } from "@/components/ui/button";
 import { TrackedExternalLink } from "@/components/common/tracked-link";
-import { VisualPlaceholder } from "@/components/common/visual-placeholder";
 
 export const metadata = buildPageMetadata({
   title: "Fabricação Sob Medida em Aço Inox e Vitrines | Nina Equipamentos",
@@ -87,12 +87,16 @@ export default function SobMedidaPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <VisualPlaceholder
-                label="Projetos Sob Medida em Aço Inox"
-                sublabel="Fotografia oficial em atualização"
-                icon="medida"
-                className="aspect-[4/3] w-full rounded-sm"
-              />
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-[#CBD5E1] bg-white">
+                <Image
+                  src="/images/equipamentos/sob-medida-projeto-3d.jpg"
+                  alt="Projeto sob medida de vitrines e mobiliário comercial em aço inox"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>

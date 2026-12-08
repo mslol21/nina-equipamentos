@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, ClipboardCheck, MessageCircle } from "lucide-react";
@@ -11,7 +12,6 @@ import { JsonLd } from "@/components/common/json-ld";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { TrackedExternalLink } from "@/components/common/tracked-link";
-import { VisualPlaceholder } from "@/components/common/visual-placeholder";
 
 export function generateStaticParams() {
   return CUSTOM_SOLUTIONS.map((sol) => ({ slug: sol.slug }));
@@ -98,12 +98,16 @@ export default async function SobMedidaDetailPage({
             </div>
 
             <div className="lg:col-span-5">
-              <VisualPlaceholder
-                label={solution.title}
-                sublabel="Fotografia oficial em atualização"
-                icon="medida"
-                className="aspect-[4/3] w-full rounded-sm"
-              />
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-[#CBD5E1] bg-white">
+                <Image
+                  src={solution.image}
+                  alt={solution.title}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>

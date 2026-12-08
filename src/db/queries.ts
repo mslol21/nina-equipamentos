@@ -15,6 +15,7 @@ import {
   siteSettings,
 } from "./schema";
 import { COMPANY, INITIAL_CATEGORIES, SEGMENTS } from "@/lib/company";
+import { PROTOTYPE_PRODUCTS } from "./prototype-data";
 
 export interface PublicCategory {
   id: string;
@@ -399,7 +400,9 @@ async function hydrateProducts(
 export const getFeaturedProducts = unstable_cache(
   async (limit = 8): Promise<PublicProduct[]> => {
     const db = getDb();
-    if (!db) return [];
+    if (!db) {
+      return PROTOTYPE_PRODUCTS.filter((p) => p.isFeatured).slice(0, limit);
+    }
     try {
       const rows = await db
         .select()
@@ -413,9 +416,12 @@ export const getFeaturedProducts = unstable_cache(
         )
         .orderBy(desc(products.updatedAt))
         .limit(limit);
-      return hydrateProducts(rows);
+      const hydrated = await hydrateProducts(rows);
+      return hydrated.length > 0
+        ? hydrated
+        : PROTOTYPE_PRODUCTS.filter((p) => p.isFeatured).slice(0, limit);
     } catch {
-      return [];
+      return PROTOTYPE_PRODUCTS.filter((p) => p.isFeatured).slice(0, limit);
     }
   },
   ["featured-products"],
@@ -442,6 +448,68 @@ export interface CatalogQueryResult {
   subcategories: string[];
 }
 
+function queryPrototypeCatalog(
+  options: CatalogQueryOptions,
+  page: number,
+  pageSize: number
+): CatalogQueryResult {
+  let list = [...PROTOTYPE_PRODUCTS];
+
+  if (options.categorySlug) {
+    list = list.filter((p) => p.category.slug === options.categorySlug);
+  }
+  if (options.subcategory) {
+    list = list.filter((p) => p.subcategory === options.subcategory);
+  }
+  if (options.featuredOnly) {
+    list = list.filter((p) => p.isFeatured);
+  }
+  if (options.segmentSlug) {
+    list = list.filter((p) => p.segments.some((s) => s.slug === options.segmentSlug));
+  }
+  if (options.query?.trim()) {
+    const q = options.query.trim().toLowerCase();
+    list = list.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.shortDescription.toLowerCase().includes(q) ||
+        (p.subcategory?.toLowerCase().includes(q) ?? false) ||
+        p.category.name.toLowerCase().includes(q)
+    );
+  }
+
+  if (options.sort === "name_asc") {
+    list.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+  } else if (options.sort === "name_desc") {
+    list.sort((a, b) => b.name.localeCompare(a.name, "pt-BR"));
+  } else {
+    list.sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured) || a.name.localeCompare(b.name, "pt-BR"));
+  }
+
+  const total = list.length;
+  const start = (page - 1) * pageSize;
+  const items = list.slice(start, start + pageSize);
+
+  const staticCat = options.categorySlug
+    ? INITIAL_CATEGORIES.find((c) => c.slug === options.categorySlug)
+    : undefined;
+  const subcatSet = new Set<string>(staticCat ? staticCat.subcategories : []);
+  for (const p of PROTOTYPE_PRODUCTS) {
+    if (!options.categorySlug || p.category.slug === options.categorySlug) {
+      if (p.subcategory) subcatSet.add(p.subcategory);
+    }
+  }
+
+  return {
+    items,
+    total,
+    page,
+    pageSize,
+    totalPages: Math.ceil(total / pageSize),
+    subcategories: Array.from(subcatSet).sort((a, b) => a.localeCompare(b, "pt-BR")),
+  };
+}
+
 export async function queryPublicCatalog(
   options: CatalogQueryOptions = {}
 ): Promise<CatalogQueryResult> {
@@ -450,17 +518,7 @@ export async function queryPublicCatalog(
   const db = getDb();
 
   if (!db) {
-    const staticCat = options.categorySlug
-      ? INITIAL_CATEGORIES.find((c) => c.slug === options.categorySlug)
-      : undefined;
-    return {
-      items: [],
-      total: 0,
-      page,
-      pageSize,
-      totalPages: 0,
-      subcategories: staticCat ? staticCat.subcategories : [],
-    };
+    return queryPrototypeCatalog(options, page, pageSize);
   }
 
   try {
@@ -565,7 +623,9 @@ export async function queryPublicCatalog(
 
 export async function getPublicProductBySlug(slug: string): Promise<PublicProduct | null> {
   const db = getDb();
-  if (!db) return null;
+  if (!db) {
+    return PROTOTYPE_PRODUCTS.find((p) => p.slug === slug) ?? null;
+  }
   try {
     const rows = await db
       .select()
@@ -574,11 +634,13 @@ export async function getPublicProductBySlug(slug: string): Promise<PublicProduc
         and(eq(products.slug, slug), eq(products.isPublished, true), eq(products.isArchived, false))
       )
       .limit(1);
-    if (rows.length === 0) return null;
+    if (rows.length === 0) {
+      return PROTOTYPE_PRODUCTS.find((p) => p.slug === slug) ?? null;
+    }
     const hydrated = await hydrateProducts(rows);
     return hydrated[0] ?? null;
   } catch {
-    return null;
+    return PROTOTYPE_PRODUCTS.find((p) => p.slug === slug) ?? null;
   }
 }
 
@@ -588,7 +650,11 @@ export async function getRelatedProducts(
   limit = 4
 ): Promise<PublicProduct[]> {
   const db = getDb();
-  if (!db) return [];
+  if (!db) {
+    return PROTOTYPE_PRODUCTS.filter(
+      (p) => p.id !== productId && p.category.id === categoryId
+    ).slice(0, limit);
+  }
   try {
     const rows = await db
       .select()
@@ -603,9 +669,15 @@ export async function getRelatedProducts(
       )
       .orderBy(desc(products.isFeatured), desc(products.updatedAt))
       .limit(limit);
-    return hydrateProducts(rows);
+    const hydrated = await hydrateProducts(rows);
+    if (hydrated.length > 0) return hydrated;
+    return PROTOTYPE_PRODUCTS.filter(
+      (p) => p.id !== productId && p.category.id === categoryId
+    ).slice(0, limit);
   } catch {
-    return [];
+    return PROTOTYPE_PRODUCTS.filter(
+      (p) => p.id !== productId && p.category.id === categoryId
+    ).slice(0, limit);
   }
 }
 
@@ -674,14 +746,19 @@ export const getPublishedProjects = unstable_cache(
 
 export async function getAllPublishedProductSlugs(): Promise<{ slug: string; updatedAt: Date }[]> {
   const db = getDb();
-  if (!db) return [];
+  if (!db) {
+    return PROTOTYPE_PRODUCTS.map((p) => ({ slug: p.slug, updatedAt: p.updatedAt }));
+  }
   try {
-    return await db
+    const rows = await db
       .select({ slug: products.slug, updatedAt: products.updatedAt })
       .from(products)
       .where(and(eq(products.isPublished, true), eq(products.isArchived, false)));
+    return rows.length > 0
+      ? rows
+      : PROTOTYPE_PRODUCTS.map((p) => ({ slug: p.slug, updatedAt: p.updatedAt }));
   } catch {
-    return [];
+    return PROTOTYPE_PRODUCTS.map((p) => ({ slug: p.slug, updatedAt: p.updatedAt }));
   }
 }
 

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Barlow, Inter } from "next/font/google";
 import "./globals.css";
 import { COMPANY } from "@/lib/company";
 import { getSiteUrl } from "@/lib/utils";
@@ -12,20 +11,6 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 import { AnalyticsScripts } from "@/components/analytics/analytics-scripts";
 import { JsonLd } from "@/components/common/json-ld";
-
-const barlow = Barlow({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-barlow",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-  display: "swap",
-});
 
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
 
@@ -58,7 +43,15 @@ export default async function RootLayout({
   const settings = await getPublicSiteSettings();
 
   return (
-    <html lang="pt-BR" className={`${barlow.variable} ${inter.variable}`}>
+    <html lang="pt-BR">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-white text-[#111827] antialiased">
         <JsonLd data={[buildOrganizationJsonLd(), buildWebSiteJsonLd()]} />
         <QuoteProvider>

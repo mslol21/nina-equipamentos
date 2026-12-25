@@ -28,6 +28,7 @@ export async function generateMetadata({
     description: product.seoDescription || product.shortDescription,
     path: `/produto/${product.slug}`,
     ogImage: product.images[0]?.url,
+    noIndex: product.isIllustrative,
   });
 }
 
@@ -47,7 +48,7 @@ export default async function ProdutoDetailPage({
 
   return (
     <div className="bg-white py-10">
-      <JsonLd data={buildProductJsonLd(product)} />
+      {!product.isIllustrative && <JsonLd data={buildProductJsonLd(product)} />}
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
@@ -62,7 +63,7 @@ export default async function ProdutoDetailPage({
           ]}
         />
 
-        <div className="grid gap-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <ProductDetailGallery product={product} />
           </div>
@@ -73,7 +74,9 @@ export default async function ProdutoDetailPage({
               {product.subcategory ? (
                 <Badge variant="outline">{product.subcategory}</Badge>
               ) : null}
-              {availabilityLabel ? (
+              {product.isIllustrative ? (
+                <Badge variant="outline">Modelo ilustrativo; confirme fotos e especificações</Badge>
+              ) : availabilityLabel ? (
                 <Badge variant="success">{availabilityLabel}</Badge>
               ) : null}
             </div>
@@ -144,7 +147,7 @@ export default async function ProdutoDetailPage({
             <h2 className="font-display text-2xl font-bold text-[#111827]">
               Produtos relacionados
             </h2>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {related.map((item) => (
                 <ProductCard
                   key={item.id}

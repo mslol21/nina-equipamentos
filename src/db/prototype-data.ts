@@ -5,6 +5,7 @@ const UPDATED_AT = new Date("2026-12-08T00:00:00Z");
 export const PROTOTYPE_PRODUCTS: PublicProduct[] = [
   {
     id: "11111111-1111-4111-8111-111111111101",
+    isIllustrative: true,
     name: "Expositor Vertical Refrigerado 3 Portas",
     slug: "expositor-vertical-refrigerado-3-portas",
     subcategory: "Expositores verticais",
@@ -43,6 +44,7 @@ export const PROTOTYPE_PRODUCTS: PublicProduct[] = [
   },
   {
     id: "11111111-1111-4111-8111-111111111102",
+    isIllustrative: true,
     name: "Vitrine Refrigerada Dupla em Aço Inox",
     slug: "vitrine-refrigerada-dupla-aco-inox",
     subcategory: "Vitrines refrigeradas",
@@ -87,6 +89,7 @@ export const PROTOTYPE_PRODUCTS: PublicProduct[] = [
   },
   {
     id: "11111111-1111-4111-8111-111111111103",
+    isIllustrative: true,
     name: "Fogão Industrial 6 Bocas em Aço Inox",
     slug: "fogao-industrial-6-bocas-aco-inox",
     subcategory: "Fogões industriais",
@@ -129,6 +132,7 @@ export const PROTOTYPE_PRODUCTS: PublicProduct[] = [
   },
   {
     id: "11111111-1111-4111-8111-111111111104",
+    isIllustrative: true,
     name: "Amassadeira Profissional para Padaria e Pizzaria",
     slug: "amassadeira-profissional-padaria-pizzaria",
     subcategory: "Amassadeiras",
@@ -165,6 +169,7 @@ export const PROTOTYPE_PRODUCTS: PublicProduct[] = [
   },
   {
     id: "11111111-1111-4111-8111-111111111105",
+    isIllustrative: true,
     name: "Cilindro Laminador Profissional",
     slug: "cilindro-laminador-profissional",
     subcategory: "Cilindros",
@@ -201,6 +206,7 @@ export const PROTOTYPE_PRODUCTS: PublicProduct[] = [
   },
   {
     id: "11111111-1111-4111-8111-111111111106",
+    isIllustrative: true,
     name: "Balcão Gabinete em Aço Inox com Cuba e Gavetas",
     slug: "balcao-gabinete-aco-inox-cuba-gavetas",
     subcategory: "Expositores",
@@ -243,6 +249,7 @@ export const PROTOTYPE_PRODUCTS: PublicProduct[] = [
   },
   {
     id: "11111111-1111-4111-8111-111111111107",
+    isIllustrative: true,
     name: "Vitrine Expositora em Aço Inox com Portas Traseiras",
     slug: "vitrine-expositora-inox-portas-traseiras",
     subcategory: "Expositores",
@@ -281,6 +288,7 @@ export const PROTOTYPE_PRODUCTS: PublicProduct[] = [
   },
   {
     id: "11111111-1111-4111-8111-111111111108",
+    isIllustrative: true,
     name: "Pia Dupla Industrial em Aço Inox com Prateleira",
     slug: "pia-dupla-industrial-aco-inox-prateleira",
     subcategory: "Acessórios comerciais",
@@ -323,6 +331,7 @@ export const PROTOTYPE_PRODUCTS: PublicProduct[] = [
   },
   {
     id: "11111111-1111-4111-8111-111111111109",
+    isIllustrative: true,
     name: "Coifa Industrial em Aço Inox Sob Medida",
     slug: "coifa-industrial-aco-inox-sob-medida",
     subcategory: "Acessórios comerciais",

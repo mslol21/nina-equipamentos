@@ -19,6 +19,7 @@ export const metadata = buildPageMetadata({
   description:
     "Fabricação sob encomenda de vitrines refrigeradas, vitrines secas, estufas, coifas industriais, mesas, bancadas e pias em aço inox em Guaianases, São Paulo.",
   path: "/sob-medida",
+  ogImage: "/images/equipamentos/sob-medida-projeto-3d.jpg",
 });
 
 export default function SobMedidaPage() {
@@ -53,7 +54,7 @@ export default function SobMedidaPage() {
             ]}
           />
 
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-4">
               <p className="text-xs font-bold uppercase tracking-widest text-[#15803D]">
                 Fabricação própria sob encomenda
@@ -97,6 +98,7 @@ export default function SobMedidaPage() {
                   className="object-cover"
                 />
               </div>
+              <p className="mt-2 text-xs text-[#475569]">Imagem ilustrativa de referência.</p>
             </div>
           </div>
         </div>
@@ -107,7 +109,7 @@ export default function SobMedidaPage() {
           <h2 className="font-display text-2xl font-bold text-[#111827] sm:text-3xl">
             Linhas fabricadas sob encomenda
           </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
             {CUSTOM_SOLUTIONS.map((solution) => (
               <article
                 key={solution.slug}

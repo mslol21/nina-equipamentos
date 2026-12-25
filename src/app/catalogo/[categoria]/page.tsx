@@ -25,6 +25,7 @@ export async function generateMetadata({
       title: staticCat.seoTitle,
       description: staticCat.seoDescription,
       path: `/catalogo/${staticCat.slug}`,
+      ogImage: staticCat.image,
     });
   }
   const dbCategories = await getPublicCategories();
@@ -37,6 +38,7 @@ export async function generateMetadata({
       dbCat.description ||
       `Equipamentos de ${dbCat.name} na Comércio Nina Equipamentos em São Paulo.`,
     path: `/catalogo/${dbCat.slug}`,
+    ogImage: dbCat.imageUrl ?? undefined,
   });
 }
 
@@ -94,7 +96,7 @@ export default async function CatalogoCategoriaPage({
         <JsonLd
           data={buildItemListJsonLd({
             name: categoryName,
-            items: result.items.map((p) => ({
+            items: result.items.filter((p) => !p.isIllustrative).map((p) => ({
               name: p.name,
               href: `/produto/${p.slug}`,
             })),

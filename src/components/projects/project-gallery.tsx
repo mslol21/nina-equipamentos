@@ -37,7 +37,7 @@ export function ProjectGallery({ projects }: { projects: PublicProject[] }) {
 
   return (
     <>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => {
           const cover = project.images[0];
           if (!cover) return null;
@@ -70,6 +70,7 @@ export function ProjectGallery({ projects }: { projects: PublicProject[] }) {
                 <Badge variant="secondary" className="w-fit">
                   {project.equipmentType}
                 </Badge>
+                {project.isIllustrative && <p className="mt-2 text-xs font-semibold text-[#475569]">Referência ilustrativa — não comprova projeto entregue.</p>}
                 <h3 className="mt-2.5 font-display text-lg font-bold text-[#111827]">
                   {project.title}
                 </h3>
@@ -120,7 +121,7 @@ export function ProjectGallery({ projects }: { projects: PublicProject[] }) {
                   {selected.equipmentType}
                 </Badge>
                 <DialogTitle className="text-2xl">{selected.title}</DialogTitle>
-                <DialogDescription>{selected.description}</DialogDescription>
+                <DialogDescription>{selected.isIllustrative ? "Referência ilustrativa. " : ""}{selected.description}</DialogDescription>
               </DialogHeader>
 
               {selected.images[activeImageIdx] ? (

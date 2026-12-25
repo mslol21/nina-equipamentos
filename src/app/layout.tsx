@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { COMPANY } from "@/lib/company";
-import { getSiteUrl } from "@/lib/utils";
+import { getSiteUrl, isSiteIndexable } from "@/lib/utils";
 import { getPublicSiteSettings } from "@/db/queries";
 import { buildOrganizationJsonLd, buildWebSiteJsonLd } from "@/lib/seo";
 import { QuoteProvider } from "@/components/quote/quote-context";
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description: COMPANY.seo.defaultDescription,
+  ...(!isSiteIndexable() ? { robots: { index: false, follow: false } } : {}),
   openGraph: {
     type: "website",
     locale: "pt_BR",

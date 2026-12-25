@@ -29,6 +29,7 @@ export async function generateMetadata({
     title: solution.seoTitle,
     description: solution.seoDescription,
     path: `/sob-medida/${solution.slug}`,
+    ogImage: solution.image,
   });
 }
 
@@ -64,7 +65,7 @@ export default async function SobMedidaDetailPage({
             ]}
           />
 
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-4">
               <Badge variant="default">Fabricação sob encomenda</Badge>
               <h1 className="font-display text-3xl font-extrabold text-[#111827] sm:text-4xl">
@@ -108,6 +109,7 @@ export default async function SobMedidaDetailPage({
                   className="object-cover"
                 />
               </div>
+              <p className="mt-2 text-xs text-[#475569]">Imagem ilustrativa de referência.</p>
             </div>
           </div>
         </div>
@@ -195,7 +197,7 @@ export default async function SobMedidaDetailPage({
           <h2 className="font-display text-2xl font-bold text-[#111827]">
             Outras linhas de fabricação sob medida
           </h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {otherSolutions.map((other) => (
               <Link
                 key={other.slug}

@@ -15,12 +15,25 @@ export function slugify(input: string): string {
     .slice(0, 120);
 }
 
+/** Official public origin, never a preview deployment or localhost by default. */
 export function getSiteUrl(): string {
+  const fallback = "https://nina-equipamentos.vercel.app";
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (!raw) {
-    return "http://localhost:3000";
+  if (!raw) return fallback;
+  try {
+    const url = new URL(raw);
+    return url.protocol === "https:" && !url.username && !url.password
+      ? url.origin
+      : fallback;
+  } catch {
+    return fallback;
   }
-  return raw.replace(/\/+$/, "");
+}
+
+/** This landing is a public prototype until the client confirms the official domain. */
+export function isSiteIndexable(): boolean {
+  return process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true"
+    && process.env.VERCEL_ENV !== "preview";
 }
 
 export function formatAvailabilityLabel(status: string | null | undefined): string | null {

@@ -100,7 +100,7 @@ export default async function SegmentoDetailPage({
       <section className="py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
           {/* Principais equipamentos do segmento */}
-          <div className="grid gap-8 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <h2 className="font-display text-2xl font-bold text-[#111827]">
                 Equipamentos mais utilizados em {segment.name.toLowerCase()}
@@ -170,7 +170,7 @@ export default async function SegmentoDetailPage({
               <h2 className="font-display text-2xl font-bold text-[#111827]">
                 Equipamentos cadastrados para {segment.name}
               </h2>
-              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {catalogResult.items.map((product) => (
                   <ProductCard
                     key={product.id}

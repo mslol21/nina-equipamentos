@@ -4,6 +4,7 @@ import Image from "next/image";
 import {
   ArrowRight,
   CheckCircle2,
+  ChevronDown,
   ExternalLink,
   MapPin,
   MessageCircle,
@@ -32,12 +33,6 @@ import {
 import { getFeaturedProducts, getPublishedProjects } from "@/db/queries";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { TrackedExternalLink } from "@/components/common/tracked-link";
 import { LazyGoogleMap } from "@/components/common/lazy-google-map";
 import { MotionReveal } from "@/components/common/motion-reveal";
@@ -78,7 +73,7 @@ export default async function HomePage() {
             </h1>
 
             <p className="max-w-2xl text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
-              Fabricamos vitrines refrigeradas, coifas, mesas, bancadas e pias em aço inox sob encomenda. Conheça também nossa linha de equipamentos para padarias, mercados, restaurantes e cozinhas profissionais.
+              A Comércio Nina Equipamentos, em Guaianases, São Paulo, fabrica vitrines refrigeradas, coifas, mesas, bancadas e pias em aço inox sob encomenda. Conheça também nossa linha de equipamentos para padarias, mercados, restaurantes e cozinhas profissionais.
             </p>
 
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
@@ -132,13 +127,14 @@ export default async function HomePage() {
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-[#334155] bg-[#0F172A]">
                 <Image
                   src="/images/equipamentos/hero-inox.jpg"
-                  alt="Balcão e pia em aço inox fabricado sob medida pela Comércio Nina Equipamentos"
+                  alt="Referência ilustrativa de balcão e pia em aço inox sob medida"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover"
                 />
               </div>
+              <p className="mt-2 text-xs text-[#CBD5E1]">Imagem ilustrativa de referência.</p>
               <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
                 <div className="border border-[#334155] bg-[#0F172A]/70 p-3 rounded-sm">
                   <p className="font-semibold text-white">Projetos Sob Medida</p>
@@ -179,7 +175,8 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <MotionReveal className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="mt-3 text-xs text-[#475569]">Imagens de referência das categorias; consulte os modelos atuais.</p>
+          <MotionReveal className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {INITIAL_CATEGORIES.map((category) => (
               <Link
                 key={category.slug}
@@ -216,14 +213,14 @@ export default async function HomePage() {
       {/* 8.4 Fabricação sob medida */}
       <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-4 space-y-4">
               <Badge variant="default">Diferencial industrial</Badge>
               <h2 className="font-display text-3xl font-bold leading-tight text-[#111827]">
                 Seu negócio precisa de medidas exatas? Fabricamos sob encomenda.
               </h2>
               <p className="text-sm leading-relaxed text-[#475569] sm:text-base">
-                Desenvolvemos soluções adaptadas ao espaço e às necessidades da sua operação, valorizando aproveitamento, funcionalidade e acabamento profissional.
+                Desenvolvemos soluções adaptadas ao espaço e às necessidades da sua operação, valorizando aproveitamento, funcionalidade e acabamento profissional. As imagens ao lado são ilustrativas de referência.
               </p>
               <div className="pt-2 flex flex-col gap-2.5 sm:flex-row lg:flex-col">
                 <Button asChild variant="whatsapp" size="lg">
@@ -247,7 +244,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <MotionReveal className="lg:col-span-8 grid gap-4 sm:grid-cols-2">
+            <MotionReveal className="lg:col-span-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {CUSTOM_SOLUTIONS.map((solution) => (
                 <Link
                   key={solution.slug}
@@ -306,7 +303,7 @@ export default async function HomePage() {
           </div>
 
           {featuredProducts.length > 0 ? (
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {featuredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -322,7 +319,7 @@ export default async function HomePage() {
                   Consulte nosso catálogo oficial e disponibilidade atualizada
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-                  Nossa equipe atualiza os equipamentos em destaque pelo painel administrativo. Enquanto novos itens são publicados aqui, você pode consultar nossa vitrine oficial no WhatsApp ou falar diretamente com um atendente.
+                  Enquanto novos equipamentos são incluídos nesta vitrine, consulte nosso catálogo no WhatsApp ou fale diretamente com a equipe para confirmar os modelos e a disponibilidade.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Button asChild variant="whatsapp">
@@ -371,7 +368,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <MotionReveal className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <MotionReveal className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SEGMENTS.map((segment) => (
               <Link
                 key={segment.slug}
@@ -399,14 +396,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 8.7 Portfólio de projetos — exibido somente quando existirem projetos reais publicados */}
+      {/* 8.7 Referências de projetos; itens ilustrativos são identificados na galeria */}
       {publishedProjects.length > 0 ? (
         <section className="border-b border-[#E2E8F0] bg-white py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-[#64748B]">
-                  Trabalhos realizados
+                  Referências e projetos
                 </p>
                 <h2 className="mt-1 font-display text-3xl font-bold text-[#111827]">
                   Portfólio de projetos sob medida
@@ -439,7 +436,7 @@ export default async function HomePage() {
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             {[
               {
                 step: "01",
@@ -488,21 +485,24 @@ export default async function HomePage() {
             </h2>
           </div>
 
-          <Accordion type="single" collapsible className="mt-8 border-t border-[#E2E8F0]">
-            {HOME_FAQS.map((faq, idx) => (
-              <AccordionItem key={idx} value={`faq-${idx}`}>
-                <AccordionTrigger>{faq.question}</AccordionTrigger>
-                <AccordionContent>{faq.answer}</AccordionContent>
-              </AccordionItem>
+          <div className="mt-8 border-t border-[#E2E8F0]">
+            {HOME_FAQS.map((faq) => (
+              <details key={faq.question} className="group border-b border-[#E2E8F0]">
+                <summary className="flex list-none cursor-pointer items-center justify-between gap-3 py-4 text-left font-semibold text-[#111827] hover:text-[#15803D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D] [&::-webkit-details-marker]:hidden">
+                  {faq.question}
+                  <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-[#64748B] transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="pb-4 text-sm leading-relaxed text-[#475569]">{faq.answer}</p>
+              </details>
             ))}
-          </Accordion>
+          </div>
         </div>
       </section>
 
       {/* 8.10 Loja física e localização */}
       <section className="bg-[#F8FAFC] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5 space-y-4">
               <p className="text-xs font-bold uppercase tracking-widest text-[#64748B]">
                 Loja física em Guaianases

@@ -12,7 +12,7 @@ import { TrackedExternalLink } from "@/components/common/tracked-link";
 export const metadata = buildPageMetadata({
   title: "Portfólio de Projetos Sob Medida | Nina Equipamentos",
   description:
-    "Conheça trabalhos de fabricação sob medida em aço inox, vitrines refrigeradas, estufas e coifas industriais desenvolvidos pela Comércio Nina Equipamentos em São Paulo.",
+    "Conheça referências e projetos de fabricação sob medida em aço inox, vitrines refrigeradas, estufas e coifas industriais desenvolvidos pela Comércio Nina Equipamentos em São Paulo.",
   path: "/projetos",
 });
 
@@ -32,13 +32,13 @@ export default async function ProjetosPage() {
 
         <div className="max-w-3xl space-y-3">
           <p className="text-xs font-bold uppercase tracking-widest text-[#64748B]">
-            Trabalhos realizados
+            Referências e projetos
           </p>
           <h1 className="font-display text-3xl font-extrabold text-[#111827] sm:text-4xl">
             Portfólio de projetos sob medida
           </h1>
           <p className="text-base leading-relaxed text-[#475569]">
-            Acompanhe exemplos reais de vitrines refrigeradas, vitrines secas, estufas, coifas industriais, mesas, bancadas e pias em aço inox fabricados sob encomenda.
+            Conheça referências de vitrines refrigeradas, vitrines secas, estufas, coifas industriais, mesas, bancadas e pias em aço inox sob encomenda. As imagens ilustrativas são identificadas; consulte a equipe para ver opções e medidas.
           </p>
         </div>
 
@@ -54,7 +54,7 @@ export default async function ProjetosPage() {
                 Galeria de fotografias reais em atualização
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-                Publicamos nesta seção exclusivamente fotografias reais de projetos executados pela Comércio Nina Equipamentos. Enquanto novos registros são cadastrados pelo painel administrativo, nossa equipe pode enviar referências e orientar seu projeto diretamente pelo WhatsApp.
+                A galeria está em atualização. Nossa equipe pode enviar referências e orientar seu projeto diretamente pelo WhatsApp.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button asChild variant="whatsapp">

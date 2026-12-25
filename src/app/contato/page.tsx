@@ -43,7 +43,7 @@ export default function ContatoPage() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-4">
             <div className="border border-[#E2E8F0] bg-[#F8FAFC] p-6 rounded-sm space-y-5">
               <div>

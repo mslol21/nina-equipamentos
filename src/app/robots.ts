@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getSiteUrl } from "@/lib/utils";
+import { getSiteUrl, isSiteIndexable } from "@/lib/utils";
 
 export default function robots(): MetadataRoute.Robots {
   const siteUrl = getSiteUrl();
@@ -7,11 +7,10 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: ["/", "/admin/login"],
         disallow: ["/admin", "/admin/", "/api/"],
       },
     ],
-    sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl,
+    ...(isSiteIndexable() ? { sitemap: `${siteUrl}/sitemap.xml` } : {}),
   };
 }

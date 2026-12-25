@@ -38,7 +38,7 @@ export function ProductCard({
   };
 
   return (
-    <article className="group flex flex-col border border-[#E2E8F0] bg-white rounded-sm transition-colors hover:border-[#94A3B8]">
+    <article className="group flex min-w-0 flex-col border border-[#E2E8F0] bg-white rounded-sm transition-colors hover:border-[#94A3B8]">
       <Link
         href={`/produto/${product.slug}`}
         onClick={() =>
@@ -72,7 +72,9 @@ export function ProductCard({
       <div className="flex flex-1 flex-col p-4">
         <div className="mb-2 flex flex-wrap items-center gap-1.5">
           <Badge variant="secondary">{product.category.name}</Badge>
-          {availabilityLabel ? (
+          {product.isIllustrative ? (
+            <Badge variant="outline">Modelo ilustrativo</Badge>
+          ) : availabilityLabel ? (
             <Badge variant="success">{availabilityLabel}</Badge>
           ) : null}
         </div>
@@ -92,7 +94,7 @@ export function ProductCard({
             {product.specifications.slice(0, 2).map((spec) => (
               <div key={spec.id} className="flex justify-between gap-2">
                 <dt className="font-medium text-[#64748B]">{spec.label}:</dt>
-                <dd className="text-right font-semibold text-[#111827] truncate">
+                <dd className="min-w-0 text-right font-semibold text-[#111827] truncate">
                   {spec.value}
                 </dd>
               </div>

@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/common/breadcrumbs";
 export const metadata = buildPageMetadata({
   title: "Política de Privacidade | Nina Equipamentos",
   description:
-    "Política de Privacidade e tratamento de dados do site oficial da Comércio Nina Equipamentos & Utilidades.",
+    "Política de Privacidade e tratamento de dados desta vitrine da Comércio Nina Equipamentos & Utilidades.",
   path: "/politica-de-privacidade",
 });
 

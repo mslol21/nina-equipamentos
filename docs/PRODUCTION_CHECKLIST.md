@@ -8,7 +8,8 @@
 - [ ] Seed oficial executado (`npm run db:seed`) com `ADMIN_SEED_EMAIL` e `ADMIN_SEED_PASSWORD` seguros (remover credenciais de seed das variáveis após criação do usuário).
 - [ ] `AUTH_SECRET` gerado com alta entropia (>= 64 caracteres hexadecimais).
 - [ ] `BLOB_READ_WRITE_TOKEN` configurado na Vercel para upload de imagens.
-- [ ] `NEXT_PUBLIC_SITE_URL` apontando para o domínio definitivo com HTTPS.
+- [ ] Confirmar domínio/estratégia da vitrine com o cliente, inclusive coexistência ou migração do comércio eletrônico em `www.comercioequipamentos.com.br`. Não alterar DNS, canonicals externos nem redirecionar sem autorização.
+- [ ] `NEXT_PUBLIC_SITE_URL` apontando para o domínio definitivo com HTTPS; `NEXT_PUBLIC_SITE_INDEXABLE=true` somente após aprovação de domínio, conteúdo e publicação definitiva. Enquanto indefinido, a vitrine responde normalmente, mas usa noindex (inclusive em previews Vercel) e sitemap vazio. O alias Vercel é referência provisória, não implica substituição do domínio comercial.
 
 ## 2. Validação em Preview Deploy
 - [ ] Verificar todas as rotas públicas (`/`, `/sob-medida/*`, `/catalogo/*`, `/segmentos/*`, `/projetos`, `/contato`, `/politica-de-privacidade`).

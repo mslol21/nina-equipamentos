@@ -65,7 +65,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/(.*)",
-        headers: securityHeaders,
+        headers: [
+          ...securityHeaders,
+          ...((process.env.VERCEL_ENV === "preview" || process.env.NEXT_PUBLIC_SITE_INDEXABLE !== "true")
+            ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+            : []),
+        ],
       },
     ];
   },

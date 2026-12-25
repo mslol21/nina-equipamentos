@@ -43,6 +43,7 @@ export interface PublicProductSpec {
 
 export interface PublicProduct {
   id: string;
+  isIllustrative?: boolean;
   name: string;
   slug: string;
   subcategory: string | null;
@@ -65,6 +66,7 @@ export interface PublicProduct {
 
 export interface PublicProject {
   id: string;
+  isIllustrative?: boolean;
   title: string;
   slug: string;
   equipmentType: string;
@@ -125,6 +127,7 @@ function fallbackCategories(): PublicCategory[] {
 const PROTOTYPE_PROJECTS: PublicProject[] = [
   {
     id: "proto-balcao-inox",
+    isIllustrative: true,
     title: "Balcão Gabinete em Aço Inox com Cuba e Gavetas",
     slug: "balcao-gabinete-inox-cuba-gavetas",
     equipmentType: "Bancada e Pia em Aço Inox",
@@ -148,6 +151,7 @@ const PROTOTYPE_PROJECTS: PublicProject[] = [
   },
   {
     id: "proto-vitrine-dupla",
+    isIllustrative: true,
     title: "Conjunto de Vitrines Expositoras em Aço Inox",
     slug: "conjunto-vitrines-expositoras-inox",
     equipmentType: "Vitrine Refrigerada / Expositora",
@@ -183,6 +187,7 @@ const PROTOTYPE_PROJECTS: PublicProject[] = [
   },
   {
     id: "proto-pia-dupla",
+    isIllustrative: true,
     title: "Pia Dupla Profissional em Aço Inox com Prateleira",
     slug: "pia-dupla-profissional-inox",
     equipmentType: "Pia Industrial em Aço Inox",
@@ -206,6 +211,7 @@ const PROTOTYPE_PROJECTS: PublicProject[] = [
   },
   {
     id: "proto-coifa-inox",
+    isIllustrative: true,
     title: "Coifa Industrial em Aço Inox Sob Medida",
     slug: "coifa-industrial-inox-sob-medida",
     equipmentType: "Coifa Industrial",
@@ -228,6 +234,7 @@ const PROTOTYPE_PROJECTS: PublicProject[] = [
   },
   {
     id: "proto-layout-3d",
+    isIllustrative: true,
     title: "Projeto de Layout Sob Medida para Loja Comercial",
     slug: "projeto-layout-sob-medida-loja",
     equipmentType: "Projeto Sob Medida Completo",
@@ -744,21 +751,17 @@ export const getPublishedProjects = unstable_cache(
   { revalidate: 300, tags: ["projects"] }
 );
 
+/** Only confirmed, published database records belong in the search index sitemap. */
 export async function getAllPublishedProductSlugs(): Promise<{ slug: string; updatedAt: Date }[]> {
   const db = getDb();
-  if (!db) {
-    return PROTOTYPE_PRODUCTS.map((p) => ({ slug: p.slug, updatedAt: p.updatedAt }));
-  }
+  if (!db) return [];
   try {
-    const rows = await db
+    return await db
       .select({ slug: products.slug, updatedAt: products.updatedAt })
       .from(products)
       .where(and(eq(products.isPublished, true), eq(products.isArchived, false)));
-    return rows.length > 0
-      ? rows
-      : PROTOTYPE_PRODUCTS.map((p) => ({ slug: p.slug, updatedAt: p.updatedAt }));
   } catch {
-    return PROTOTYPE_PRODUCTS.map((p) => ({ slug: p.slug, updatedAt: p.updatedAt }));
+    return [];
   }
 }
 

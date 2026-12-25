@@ -123,7 +123,7 @@ export function CatalogBrowser({
                 aria-label="Filtrar por subcategoria"
                 value={initialSubcategory}
                 onChange={(e) => navigateWithParams({ sub: e.target.value || null })}
-                className="h-10 rounded-sm border border-[#CBD5E1] bg-white px-3 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+                className="h-10 max-w-full rounded-sm border border-[#CBD5E1] bg-white px-3 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827]"
               >
                 <option value="">Todas as subcategorias</option>
                 {subcategories.map((sub) => (
@@ -142,7 +142,7 @@ export function CatalogBrowser({
                   sort: e.target.value === "relevance" ? null : e.target.value,
                 })
               }
-              className="h-10 rounded-sm border border-[#CBD5E1] bg-white px-3 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+              className="h-10 max-w-full rounded-sm border border-[#CBD5E1] bg-white px-3 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827]"
             >
               <option value="relevance">Ordenar: Relevância</option>
               <option value="name_asc">Nome: A–Z</option>
@@ -218,7 +218,7 @@ export function CatalogBrowser({
             ) : null}
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {products.map((product) => (
               <ProductCard
                 key={product.id}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { COMPANY, type FaqItem } from "./company";
-import { getSiteUrl } from "./utils";
+import { getSiteUrl, isSiteIndexable } from "./utils";
 import type { PublicProduct } from "@/db/queries";
 
 export interface BreadcrumbItem {
@@ -23,7 +23,9 @@ export function buildPageMetadata({
 }): Metadata {
   const siteUrl = getSiteUrl();
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const canonicalUrl = `${siteUrl}${normalizedPath === "/" ? "" : normalizedPath}`;
+  const canonicalUrl = new URL(normalizedPath, siteUrl).href;
+  const socialImage = new URL(ogImage || "/images/equipamentos/hero-inox.jpg", siteUrl).href;
+  const imageAlt = ogImage ? title : "Referência ilustrativa de mobiliário comercial em aço inox";
 
   return {
     title,
@@ -31,7 +33,7 @@ export function buildPageMetadata({
     alternates: {
       canonical: canonicalUrl,
     },
-    robots: noIndex
+    robots: noIndex || !isSiteIndexable()
       ? { index: false, follow: false }
       : { index: true, follow: true },
     openGraph: {
@@ -41,12 +43,13 @@ export function buildPageMetadata({
       siteName: COMPANY.name,
       title,
       description,
-      ...(ogImage ? { images: [{ url: ogImage, alt: title }] } : {}),
+      images: [{ url: socialImage, alt: imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [{ url: socialImage, alt: imageAlt }],
     },
   };
 }
@@ -65,14 +68,14 @@ export function buildOrganizationJsonLd() {
         "@type": "ContactPoint",
         telephone: "+55-11-93449-9175",
         contactType: "sales",
-        areaServed: "BR",
+        areaServed: COMPANY.serviceArea,
         availableLanguage: "Portuguese",
       },
       {
         "@type": "ContactPoint",
         telephone: "+55-11-4213-0595",
         contactType: "customer service",
-        areaServed: "BR",
+        areaServed: COMPANY.serviceArea,
         availableLanguage: "Portuguese",
       },
     ],
@@ -91,7 +94,7 @@ export function buildLocalBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Store",
-    "@id": `${siteUrl}/#localbusiness`,
+    "@id": `${siteUrl}/#organization`,
     name: COMPANY.name,
     description: COMPANY.seo.defaultDescription,
     url: siteUrl,
@@ -126,6 +129,7 @@ export function buildWebSiteJsonLd() {
     name: COMPANY.name,
     url: siteUrl,
     inLanguage: "pt-BR",
+    publisher: { "@id": `${siteUrl}/#organization` },
     potentialAction: {
       "@type": "SearchAction",
       target: `${siteUrl}/catalogo?q={search_term_string}`,
@@ -143,7 +147,7 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
-      item: `${siteUrl}${item.href === "/" ? "" : item.href}`,
+      item: new URL(item.href, siteUrl).href,
     })),
   };
 }
@@ -161,6 +165,7 @@ export function buildServiceJsonLd({
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${siteUrl}${path}#service`,
     name,
     description,
     url: `${siteUrl}${path}`,
@@ -182,7 +187,7 @@ export function buildProductJsonLd(product: PublicProduct) {
     category: product.category.name,
     url: `${siteUrl}/produto/${product.slug}`,
     ...(product.images.length > 0
-      ? { image: product.images.map((img) => img.url) }
+      ? { image: product.images.map((img) => new URL(img.url, siteUrl).href) }
       : {}),
     ...(product.specifications.length > 0
       ? {

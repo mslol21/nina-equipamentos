@@ -32,7 +32,7 @@ export function LazyGoogleMap() {
   return (
     <div
       ref={containerRef}
-      className="relative h-72 w-full overflow-hidden border border-[#CBD5E1] bg-[#F8FAFC] rounded-sm sm:h-80"
+      className="relative min-w-0 h-72 w-full overflow-hidden border border-[#CBD5E1] bg-[#F8FAFC] rounded-sm sm:h-80"
     >
       {shouldLoad ? (
         <iframe

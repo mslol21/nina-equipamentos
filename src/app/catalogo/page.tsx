@@ -1,5 +1,4 @@
 import React from "react";
-import { INITIAL_CATEGORIES } from "@/lib/company";
 import { getPublicCategories, queryPublicCatalog } from "@/db/queries";
 import { buildItemListJsonLd, buildPageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
@@ -48,7 +47,7 @@ export default async function CatalogoPage({
       <JsonLd
         data={buildItemListJsonLd({
           name: "Categorias do catálogo Comércio Nina Equipamentos",
-          items: INITIAL_CATEGORIES.map((c) => ({
+          items: categories.map((c) => ({
             name: c.name,
             href: `/catalogo/${c.slug}`,
           })),
